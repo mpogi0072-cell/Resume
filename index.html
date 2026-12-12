@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Explore my personal portfolio, experience, skills, and proof of achievements.">
+  <title>My Portfolio | Personal Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div class="loader" id="loader" aria-label="Loading portfolio">
+    <div class="loader-content">
+      <div class="loader-logo">RE<span>SUME.</span></div>
+      <p class="loader-subtitle">LOADING</p>
+      <div class="loader-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-core"></div>
+      </div>
+      <div class="loader-percentage" id="loaderPercentage">0%</div>
+      <div class="loader-track"><div class="loader-progress" id="loaderProgress"></div></div>
+      <p class="loader-message" id="loaderMessage">INITIALIZING PORTFOLIO...</p>
+    </div>
+  </div>
+
+  <div class="background-effects" aria-hidden="true">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+  </div>
+
+  <nav class="navbar">
+    <a href="#home" class="logo">ROBLOX<span>RESUME.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#proof">Proof & Certifications</a>
+    </div>
+    <a href="#proof" class="nav-btn">VIEW MY CERTIFICATES ↗</a>
+  </nav>
+
+  <main>
+    <header class="hero" id="home">
+      <div class="hero-content reveal">
+        <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+        <h1>Hello, I'm <span id="heroName">Your Name</span></h1>
+        <h2 id="heroTitle">Your Professional Title</h2>
+        <p id="heroBio" class="hero-description">A passionate individual dedicated to learning, developing new skills, and creating meaningful work.</p>
+        <div class="hero-buttons">
+          <a href="#proof" class="primary-btn">View My Proofs ↗</a>
+          <a href="#about" class="secondary-btn">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="experienceCount">0</strong><span>Experiences</span></div>
+          <div><strong id="skillsCount">0</strong><span>Skills</span></div>
+          <div><strong id="certCount">0</strong><span>Proof Images</span></div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap reveal">
+        <div class="image-orbit orbit-one"></div>
+        <div class="image-orbit orbit-two"></div>
+        <div class="hero-image" id="dragContainer">
+          <div class="image-glow"></div>
+          <img id="profileImage" src="https://placehold.co/500x650/171717/ffffff?text=YOUR+PHOTO" alt="My profile photo" draggable="false">
+        </div>
+        <div class="drag-hint">✦ DRAG TO MOVE</div>
+        <div class="image-tag">MY RESUME</div>
+      </div>
+    </header>
+
+    <section id="about" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">INTRODUCTION</p>
+        <h2>About <span>Me.</span></h2>
+        <p class="section-description" id="aboutText"></p>
+      </div>
+      <div class="info-grid" id="personalInfo"></div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">EXPERIENCES</p>
+        <h2>Work <span>Experience.</span></h2>
+        <p class="section-description">My professional journey, responsibilities, activities, and accomplishments.</p>
+      </div>
+      <div id="experienceList" class="experience-grid"></div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">WHAT I KNOW</p>
+        <h2>Skills & <span>Knowledge.</span></h2>
+        <p class="section-description">A collection of my abilities, creative skills, and professional strengths.</p>
+      </div>
+      <div id="skillsList" class="skills-grid"></div>
+    </section>
+
+    <section id="proof" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">MY DOCUMENTATION</p>
+        <h2>Proof & <span>Certifications.</span></h2>
+        <p class="section-description">A collection of my certificates, achievements, and supporting images. Drag the cards to move them, or click one to view it larger.</p>
+      </div>
+      <div id="proofGallery" class="proof-gallery"></div>
+      <div id="proofLightbox" class="proof-lightbox" aria-hidden="true">
+        <button type="button" id="closeProofLightbox" class="lightbox-close" aria-label="Close image preview">×</button>
+        <img id="lightboxImage" src="" alt="Enlarged proof image">
+        <p id="lightboxTitle"></p>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> <span id="footerName">Yours Truly, Only_z0610</span>. That would be all, thank you!</p>
+    <a href="#home">BACK TO TOP ↑</a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
