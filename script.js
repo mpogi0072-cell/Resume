@@ -1,7 +1,3 @@
-/* =========================================
-   CRIMSON NEON PORTFOLIO ENGINE
-========================================= */
-
 const $ = (id) => document.getElementById(id);
 
 function escapeHTML(value) {
@@ -19,8 +15,6 @@ function safeURL(value) {
   }
 }
 
-/* 1. PERSONAL INFORMATION */
-
 $("heroName").textContent = portfolio.name;
 $("footerName").textContent = portfolio.name;
 $("heroTitle").textContent = portfolio.title;
@@ -30,8 +24,6 @@ $("profileImage").src = safeURL(portfolio.profileImage);
 $("profileImage").alt = portfolio.name + " profile photo";
 $("year").textContent = new Date().getFullYear();
 
-/* 2. AUTOMATIC STATISTICS */
-
 $("experienceCount").textContent =
   portfolio.stats.experiences || portfolio.experience.length + "+";
 $("skillsCount").textContent =
@@ -39,16 +31,12 @@ $("skillsCount").textContent =
 $("certCount").textContent =
   portfolio.stats.certificates ?? portfolio.proofImages.length;
 
-/* 3. PERSONAL INFORMATION CARDS */
-
 $("personalInfo").innerHTML = portfolio.information.map(item => `
   <article class="info-card reveal">
     <small>${escapeHTML(item.label)}</small>
     <p>${escapeHTML(item.value)}</p>
   </article>
 `).join("");
-
-/* 4. EXPERIENCE CARDS */
 
 $("experienceList").innerHTML = portfolio.experience.map(item => `
   <article class="timeline-card reveal">
@@ -59,8 +47,6 @@ $("experienceList").innerHTML = portfolio.experience.map(item => `
   </article>
 `).join("");
 
-/* 5. SKILLS CARDS */
-
 $("skillsList").innerHTML = portfolio.skills.map(item => `
   <article class="skill-card reveal">
     <div class="skill-icon">${escapeHTML(item.icon || "✦")}</div>
@@ -68,11 +54,6 @@ $("skillsList").innerHTML = portfolio.skills.map(item => `
     <p>${escapeHTML(item.items)}</p>
   </article>
 `).join("");
-
-/* 6. PROOF & CERTIFICATION GALLERY */
-
-
-/* 7. PROOF IMAGES GALLERY */
 
 const proofGallery = document.getElementById("certificateList");
 
@@ -94,9 +75,6 @@ if (proofGallery) {
     </article>
   `).join("");
 }
-
-
-/* 7. DRAGGABLE PROOF CARDS */
 
 document.querySelectorAll(".proof-card").forEach(card => {
   let dragging = false;
@@ -159,8 +137,6 @@ document.querySelectorAll(".proof-card").forEach(card => {
   });
 });
 
-/* 8. IMAGE PREVIEW / LIGHTBOX */
-
 const lightbox = $("proofLightbox");
 const lightboxImage = $("lightboxImage");
 const lightboxTitle = $("lightboxTitle");
@@ -192,8 +168,6 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeProofPreview();
 });
 
-/* 9. REPEATING SCROLL ANIMATIONS */
-
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     entry.target.classList.toggle("visible", entry.isIntersecting);
@@ -208,8 +182,6 @@ document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(e
 document.querySelectorAll(
   ".info-card, .timeline-card, .skill-card, .proof-card"
 ).forEach(element => revealObserver.observe(element));
-
-/* 10. DRAGGABLE 3D PROFILE IMAGE */
 
 const dragContainer = $("dragContainer");
 
@@ -260,8 +232,6 @@ if (dragContainer) {
   dragContainer.addEventListener("lostpointercapture", releaseImage);
 }
 
-/* 11. CARD HOVER LIGHTING */
-
 document.querySelectorAll(
   ".info-card, .skill-card, .proof-card, .timeline-card"
 ).forEach(card => {
@@ -281,8 +251,6 @@ document.querySelectorAll(
   });
 });
 
-/* 12. NAVIGATION ACTIVE SECTION */
-
 const sections = document.querySelectorAll("main section[id]");
 
 const navObserver = new IntersectionObserver(entries => {
@@ -299,10 +267,6 @@ const navObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.3 });
 
 sections.forEach(section => navObserver.observe(section));
-
-/* 13. LOADING SCREEN
-   Progress reaches 100% after 5 seconds, then fades away.
-*/
 
 function startPortfolioLoader() {
   const loader = $("loader");
