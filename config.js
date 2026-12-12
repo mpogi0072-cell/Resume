@@ -1,8 +1,3 @@
-/* =========================================
-   PERSONAL PORTFOLIO CONFIGURATION
-   EDIT YOUR INFORMATION HERE
-========================================= */
-
 const portfolio = {
   name: "Only_z0610",
   title: "My professional resume",
@@ -101,9 +96,6 @@ const portfolio = {
     { icon: "◷", category: "Time Management", items: "" }
   ],
 
-  // Replace these sample image URLs with your own proof/certificate image URLs.
-  // You can use fewer or more than five if you want.
-  
 proofImages: [
   {
     title: "MOV 1",
